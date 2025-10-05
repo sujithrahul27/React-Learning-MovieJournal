@@ -22,10 +22,10 @@ const CardElements = data.map((x) => {
   return (
     <>
     <Header/>
-    {CardElements}
-    <hr></hr>
+
+   <main className='card-container' >{CardElements}</main>
     <Footer/>
-    <hr></hr>
+   
     
     </>
   )

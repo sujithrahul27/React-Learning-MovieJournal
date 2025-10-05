@@ -1,68 +1,143 @@
-*{
+/* === Import a Modern Font === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
-  margin: 0px;
+/* === CSS Variables for Easy Theming === */
+:root {
+  --font-primary: 'Poppins', sans-serif;
+  --color-bg: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-text: #2c3e50;
+  --color-text-secondary: #7f8c8d;
+  --color-accent: #3498db;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --border-radius: 12px;
 }
 
-.header-section{
+/* === Global Styles === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* === Header & Footer Styling === */
+.header-section, .foot {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-width: 5px;
-  border-color: brown;
-  border-style: solid;
-  background-color: aliceblue;
+  padding: 20px 0;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
 }
 
-.header-section > img{
-  width: 100px;
+.header-section > img {
+  width: 80px;
 }
 
-.card{
+.foot {
+  margin-top: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* === NEW: Card Container for Grid Layout === */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Creates two equal columns */
+  gap: 30px; /* Space between cards */
+  padding: 30px;
+  max-width: 1400px; /* Wider max-width for two cards */
+  margin: 0 auto;
+}
+
+/* === MODIFIED: Modern Card Styling === */
+.card {
   display: flex;
-  border-width: 5px;
-  border-style: solid;
-  margin-top: 10px;
-  width: 75%;
-  margin-left: 12.5%;
-  height: 300px;
-  align-items: center;
-  background-color: bisque;
-  border-radius: 5px;
+  flex-direction: column; /* Changed to column for better content flow */
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius);
+  /* REMOVED margin, as the grid gap now handles spacing */
+  /* REMOVED width, as the grid item will fill the column */
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden; /* Ensures image corners are rounded */
 }
 
-.images{
-  width : 100px;
-  height :fit-content;
-  padding: 15px;
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-.content{
+.images {
+  width: 100%; /* Image takes full width of the card */
+  height: 250px; /* A good height for a landscape-style image */
+  object-fit: cover;
+  /* REMOVED border-radius and margin-right */
+}
+
+/* === Content & Typography (mostly unchanged) === */
+.content {
   display: flex;
   flex-direction: column;
-  
+  gap: 10px;
+  padding: 20px; /* Add padding to content instead of the card */
+  flex-grow: 1; /* Allows content to fill available space */
 }
 
-.content-heading{
+.content-heading {
   display: flex;
-  justify-content:start
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
 
-.content-heading > a{
-  margin-left: 25px;
+.content-heading h3 {
+  font-size: 1.2rem; /* Adjusted for card layout */
+  font-weight: 600;
 }
 
-.content > h4{
-  margin-top: 15px;
+.content-heading a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  flex-shrink: 0; /* Prevents link from wrapping */
 }
 
-.content > p{
-  margin-top: 5px;
+.content-heading a:hover {
+  color: #2980b9;
 }
 
-.foot{
+.content h1 {
+  font-size: 1.5rem; /* Adjusted */
+  font-weight: 700;
+  line-height: 1.2;
+}
 
-  display: flex;
-  background-color: aqua;
-  justify-content: center;
-  
+.content h4 {
+  font-size: 0.9rem; /* Adjusted */
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.content p {
+  font-size: 0.95rem; /* Adjusted */
+  font-weight: 300;
+  color: var(--color-text);
+}
+
+/* === Responsive Design === */
+@media (max-width: 900px) {
+  .card-container {
+    grid-template-columns: 1fr; /* Switch to a single column on smaller screens */
+  }
 }

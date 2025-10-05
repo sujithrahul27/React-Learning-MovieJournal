@@ -8,7 +8,7 @@ const data = [
     description: 'A doting brother who works as a cab driver tries to hunt down three notorious criminals in Kolkata who had harmed his sister.'
   },
   {
-    image: './thupaki.jpeg',
+    image: './thupaki.jpg',
     movieName: 'Thuppakki',
     reference: 'https://www.imdb.com/title/tt2187153/',
     heroName: 'Vijay',
